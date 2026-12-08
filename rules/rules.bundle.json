@@ -1,0 +1,1177 @@
+{
+  "format": 1,
+  "rulesFormat": 1,
+  "obligation": "jouets-avertissements",
+  "sourceHash": "3aa953f9df97e574b42b8d745f4e3128089887bc130896f128850b213c89813c",
+  "rules": [
+    {
+      "id": "eu-jouets-directive-2009",
+      "version": 1,
+      "obligation": "jouets-avertissements",
+      "jurisdiction": "EU",
+      "base": "destination",
+      "channels": [
+        "online"
+      ],
+      "validFrom": "2011-07-20",
+      "validTo": "2030-07-31",
+      "selection": {
+        "all": [
+          {
+            "attribute": "toy",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "productData": [
+        {
+          "attribute": "toy",
+          "type": "boolean",
+          "required": true,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_warnings",
+          "type": "list",
+          "required": false,
+          "source": "merchant",
+          "values": [
+            "under_36_months",
+            "under_3_years",
+            "domestic_use",
+            "adult_supervision",
+            "chemical",
+            "protective_equipment",
+            "aquatic",
+            "toy_in_food",
+            "protective_mask",
+            "cradle",
+            "fragrances"
+          ]
+        },
+        {
+          "attribute": "toy_min_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_max_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_chemical_min_age_years",
+          "type": "number",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_other_warnings",
+          "type": "text",
+          "required": false,
+          "source": "manufacturer"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "age-utilisateur",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 0
+            }
+          ],
+          "severity": "warn",
+          "unless": [
+            {
+              "attribute": "toy_max_age_months",
+              "min": 0
+            }
+          ]
+        },
+        {
+          "id": "age-jouet-chimique",
+          "then": [
+            {
+              "attribute": "toy_chemical_min_age_years",
+              "min": 1
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "chemical"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-contradictoire",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_min_age_months",
+              "max": 35
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-age-max",
+          "then": [
+            {
+              "attribute": "toy_max_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_max_age_months",
+              "max": 35
+            }
+          ]
+        }
+      ],
+      "display": {
+        "placements": [
+          "product_page"
+        ],
+        "textRef": "jouet-bloc-avertissements",
+        "languages": {
+          "byCountry": {
+            "AT": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BE": {
+              "languages": [
+                "fr",
+                "nl",
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BG": {
+              "languages": [
+                "bg"
+              ],
+              "choice": "all"
+            },
+            "HR": {
+              "languages": [
+                "hr"
+              ],
+              "choice": "all"
+            },
+            "CY": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "CZ": {
+              "languages": [
+                "cs"
+              ],
+              "choice": "all"
+            },
+            "DK": {
+              "languages": [
+                "da"
+              ],
+              "choice": "all"
+            },
+            "EE": {
+              "languages": [
+                "et"
+              ],
+              "choice": "all"
+            },
+            "FI": {
+              "languages": [
+                "fi",
+                "sv"
+              ],
+              "choice": "all"
+            },
+            "FR": {
+              "languages": [
+                "fr"
+              ],
+              "choice": "all"
+            },
+            "DE": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "GR": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "HU": {
+              "languages": [
+                "hu"
+              ],
+              "choice": "all"
+            },
+            "IE": {
+              "languages": [
+                "en"
+              ],
+              "choice": "all"
+            },
+            "IT": {
+              "languages": [
+                "it"
+              ],
+              "choice": "all"
+            },
+            "LV": {
+              "languages": [
+                "lv"
+              ],
+              "choice": "all"
+            },
+            "LT": {
+              "languages": [
+                "lt"
+              ],
+              "choice": "all"
+            },
+            "LU": {
+              "languages": [
+                "de",
+                "fr"
+              ],
+              "choice": "one"
+            },
+            "MT": {
+              "languages": [
+                "mt",
+                "en"
+              ],
+              "choice": "all"
+            },
+            "NL": {
+              "languages": [
+                "nl"
+              ],
+              "choice": "all"
+            },
+            "PL": {
+              "languages": [
+                "pl"
+              ],
+              "choice": "all"
+            },
+            "PT": {
+              "languages": [
+                "pt"
+              ],
+              "choice": "all"
+            },
+            "RO": {
+              "languages": [
+                "ro"
+              ],
+              "choice": "all"
+            },
+            "SK": {
+              "languages": [
+                "sk"
+              ],
+              "choice": "all"
+            },
+            "SI": {
+              "languages": [
+                "sl"
+              ],
+              "choice": "all"
+            },
+            "ES": {
+              "languages": [
+                "es"
+              ],
+              "choice": "all"
+            },
+            "SE": {
+              "languages": [
+                "sv"
+              ],
+              "choice": "all"
+            }
+          }
+        }
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://eur-lex.europa.eu/eli/dir/2009/48/oj",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://publications.europa.eu/resource/celex/02009L0048-20260829",
+          "https://eur-lex.europa.eu/eli/reg/2025/2509/oj"
+        ]
+      }
+    },
+    {
+      "id": "eu-jouets-directive-2009",
+      "version": 2,
+      "obligation": "jouets-avertissements",
+      "jurisdiction": "EU",
+      "base": "destination",
+      "channels": [
+        "online"
+      ],
+      "validFrom": "2030-08-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "toy",
+            "values": [
+              true
+            ]
+          },
+          {
+            "attribute": "toy_placed_on_market_date",
+            "before": "2030-08-01"
+          }
+        ]
+      },
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "productData": [
+        {
+          "attribute": "toy",
+          "type": "boolean",
+          "required": true,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_warnings",
+          "type": "list",
+          "required": false,
+          "source": "merchant",
+          "values": [
+            "under_36_months",
+            "under_3_years",
+            "domestic_use",
+            "adult_supervision",
+            "chemical",
+            "protective_equipment",
+            "aquatic",
+            "toy_in_food",
+            "protective_mask",
+            "cradle",
+            "fragrances"
+          ]
+        },
+        {
+          "attribute": "toy_min_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_max_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_chemical_min_age_years",
+          "type": "number",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_other_warnings",
+          "type": "text",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_placed_on_market_date",
+          "type": "date",
+          "required": false,
+          "source": "manufacturer"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "age-utilisateur",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 0
+            }
+          ],
+          "severity": "warn",
+          "unless": [
+            {
+              "attribute": "toy_max_age_months",
+              "min": 0
+            }
+          ]
+        },
+        {
+          "id": "age-jouet-chimique",
+          "then": [
+            {
+              "attribute": "toy_chemical_min_age_years",
+              "min": 1
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "chemical"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-contradictoire",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_min_age_months",
+              "max": 35
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-age-max",
+          "then": [
+            {
+              "attribute": "toy_max_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_max_age_months",
+              "max": 35
+            }
+          ]
+        }
+      ],
+      "display": {
+        "placements": [
+          "product_page"
+        ],
+        "textRef": "jouet-bloc-avertissements",
+        "languages": {
+          "byCountry": {
+            "AT": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BE": {
+              "languages": [
+                "fr",
+                "nl",
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BG": {
+              "languages": [
+                "bg"
+              ],
+              "choice": "all"
+            },
+            "HR": {
+              "languages": [
+                "hr"
+              ],
+              "choice": "all"
+            },
+            "CY": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "CZ": {
+              "languages": [
+                "cs"
+              ],
+              "choice": "all"
+            },
+            "DK": {
+              "languages": [
+                "da"
+              ],
+              "choice": "all"
+            },
+            "EE": {
+              "languages": [
+                "et"
+              ],
+              "choice": "all"
+            },
+            "FI": {
+              "languages": [
+                "fi",
+                "sv"
+              ],
+              "choice": "all"
+            },
+            "FR": {
+              "languages": [
+                "fr"
+              ],
+              "choice": "all"
+            },
+            "DE": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "GR": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "HU": {
+              "languages": [
+                "hu"
+              ],
+              "choice": "all"
+            },
+            "IE": {
+              "languages": [
+                "en"
+              ],
+              "choice": "all"
+            },
+            "IT": {
+              "languages": [
+                "it"
+              ],
+              "choice": "all"
+            },
+            "LV": {
+              "languages": [
+                "lv"
+              ],
+              "choice": "all"
+            },
+            "LT": {
+              "languages": [
+                "lt"
+              ],
+              "choice": "all"
+            },
+            "LU": {
+              "languages": [
+                "de",
+                "fr"
+              ],
+              "choice": "one"
+            },
+            "MT": {
+              "languages": [
+                "mt",
+                "en"
+              ],
+              "choice": "all"
+            },
+            "NL": {
+              "languages": [
+                "nl"
+              ],
+              "choice": "all"
+            },
+            "PL": {
+              "languages": [
+                "pl"
+              ],
+              "choice": "all"
+            },
+            "PT": {
+              "languages": [
+                "pt"
+              ],
+              "choice": "all"
+            },
+            "RO": {
+              "languages": [
+                "ro"
+              ],
+              "choice": "all"
+            },
+            "SK": {
+              "languages": [
+                "sk"
+              ],
+              "choice": "all"
+            },
+            "SI": {
+              "languages": [
+                "sl"
+              ],
+              "choice": "all"
+            },
+            "ES": {
+              "languages": [
+                "es"
+              ],
+              "choice": "all"
+            },
+            "SE": {
+              "languages": [
+                "sv"
+              ],
+              "choice": "all"
+            }
+          }
+        }
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://eur-lex.europa.eu/eli/reg/2025/2509/oj",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://eur-lex.europa.eu/eli/dir/2009/48/oj",
+          "https://publications.europa.eu/resource/celex/32025R2509"
+        ]
+      }
+    },
+    {
+      "id": "eu-jouets-reglement-2030",
+      "version": 1,
+      "obligation": "jouets-avertissements",
+      "jurisdiction": "EU",
+      "base": "destination",
+      "channels": [
+        "online"
+      ],
+      "validFrom": "2030-08-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "toy",
+            "values": [
+              true
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "toy_placed_on_market_date",
+            "before": "2030-08-01"
+          }
+        ]
+      },
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "productData": [
+        {
+          "attribute": "toy",
+          "type": "boolean",
+          "required": true,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_warnings",
+          "type": "list",
+          "required": false,
+          "source": "merchant",
+          "values": [
+            "under_36_months",
+            "under_3_years",
+            "domestic_use",
+            "adult_supervision",
+            "chemical",
+            "protective_equipment",
+            "aquatic",
+            "toy_in_food",
+            "protective_mask",
+            "cradle",
+            "fragrances"
+          ]
+        },
+        {
+          "attribute": "toy_min_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_max_age_months",
+          "type": "number",
+          "required": false,
+          "source": "merchant"
+        },
+        {
+          "attribute": "toy_chemical_min_age_years",
+          "type": "number",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_other_warnings",
+          "type": "text",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_placed_on_market_date",
+          "type": "date",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_data_carrier",
+          "type": "file",
+          "required": false,
+          "source": "manufacturer"
+        },
+        {
+          "attribute": "toy_unique_product_identifier",
+          "type": "text",
+          "required": false,
+          "source": "manufacturer"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "age-minimum",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 0
+            }
+          ],
+          "severity": "warn"
+        },
+        {
+          "id": "passeport-support-ou-identifiant",
+          "then": [
+            {
+              "attribute": "toy_data_carrier",
+              "minItems": 1
+            }
+          ],
+          "severity": "warn",
+          "unless": [
+            {
+              "attribute": "toy_unique_product_identifier",
+              "minItems": 1
+            }
+          ]
+        },
+        {
+          "id": "age-jouet-chimique",
+          "then": [
+            {
+              "attribute": "toy_chemical_min_age_years",
+              "min": 1
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "chemical"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-contradictoire",
+          "then": [
+            {
+              "attribute": "toy_min_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_min_age_months",
+              "max": 35
+            }
+          ]
+        },
+        {
+          "id": "moins-36-mois-age-max",
+          "then": [
+            {
+              "attribute": "toy_max_age_months",
+              "min": 36
+            }
+          ],
+          "severity": "refuse",
+          "when": [
+            {
+              "attribute": "toy_warnings",
+              "values": [
+                "under_36_months",
+                "under_3_years"
+              ]
+            },
+            {
+              "attribute": "toy_max_age_months",
+              "max": 35
+            }
+          ]
+        }
+      ],
+      "display": {
+        "placements": [
+          "product_page"
+        ],
+        "textRef": "jouet-bloc-avertissements",
+        "languages": {
+          "byCountry": {
+            "AT": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BE": {
+              "languages": [
+                "fr",
+                "nl",
+                "de"
+              ],
+              "choice": "all"
+            },
+            "BG": {
+              "languages": [
+                "bg"
+              ],
+              "choice": "all"
+            },
+            "HR": {
+              "languages": [
+                "hr"
+              ],
+              "choice": "all"
+            },
+            "CY": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "CZ": {
+              "languages": [
+                "cs"
+              ],
+              "choice": "all"
+            },
+            "DK": {
+              "languages": [
+                "da"
+              ],
+              "choice": "all"
+            },
+            "EE": {
+              "languages": [
+                "et"
+              ],
+              "choice": "all"
+            },
+            "FI": {
+              "languages": [
+                "fi",
+                "sv"
+              ],
+              "choice": "all"
+            },
+            "FR": {
+              "languages": [
+                "fr"
+              ],
+              "choice": "all"
+            },
+            "DE": {
+              "languages": [
+                "de"
+              ],
+              "choice": "all"
+            },
+            "GR": {
+              "languages": [
+                "el"
+              ],
+              "choice": "all"
+            },
+            "HU": {
+              "languages": [
+                "hu"
+              ],
+              "choice": "all"
+            },
+            "IE": {
+              "languages": [
+                "en"
+              ],
+              "choice": "all"
+            },
+            "IT": {
+              "languages": [
+                "it"
+              ],
+              "choice": "all"
+            },
+            "LV": {
+              "languages": [
+                "lv"
+              ],
+              "choice": "all"
+            },
+            "LT": {
+              "languages": [
+                "lt"
+              ],
+              "choice": "all"
+            },
+            "LU": {
+              "languages": [
+                "de",
+                "fr"
+              ],
+              "choice": "one"
+            },
+            "MT": {
+              "languages": [
+                "mt",
+                "en"
+              ],
+              "choice": "all"
+            },
+            "NL": {
+              "languages": [
+                "nl"
+              ],
+              "choice": "all"
+            },
+            "PL": {
+              "languages": [
+                "pl"
+              ],
+              "choice": "all"
+            },
+            "PT": {
+              "languages": [
+                "pt"
+              ],
+              "choice": "all"
+            },
+            "RO": {
+              "languages": [
+                "ro"
+              ],
+              "choice": "all"
+            },
+            "SK": {
+              "languages": [
+                "sk"
+              ],
+              "choice": "all"
+            },
+            "SI": {
+              "languages": [
+                "sl"
+              ],
+              "choice": "all"
+            },
+            "ES": {
+              "languages": [
+                "es"
+              ],
+              "choice": "all"
+            },
+            "SE": {
+              "languages": [
+                "sv"
+              ],
+              "choice": "all"
+            }
+          }
+        }
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://eur-lex.europa.eu/eli/reg/2025/2509/oj",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://publications.europa.eu/resource/celex/32025R2509"
+        ]
+      }
+    }
+  ],
+  "templates": [],
+  "pending": [],
+  "texts": {
+    "jouet-bloc-avertissements": {
+      "en": "Toy safety warnings",
+      "de": "Warnhinweise zur Spielzeugsicherheit",
+      "nl": "Waarschuwingen voor speelgoedveiligheid",
+      "sv": "Varningar om leksakssäkerhet",
+      "fr": "Avertissements de sécurité du jouet"
+    }
+  },
+  "containers": {},
+  "hash": "708cfbbd19f2e1c64c50cacb993bc445c50363398ded643cc05cdc3d78edd147"
+}

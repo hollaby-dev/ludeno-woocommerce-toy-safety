@@ -1,0 +1,31 @@
+{
+  "name": "hollaby-dev/ludeno-woocommerce-toy-safety",
+  "description": "The official EU toy safety warnings on the product page, before the add to cart button, in the languages of the delivery country.",
+  "type": "wordpress-plugin",
+  "keywords": [
+    "toys",
+    "toy safety",
+    "warnings",
+    "children",
+    "woocommerce",
+    "wordpress"
+  ],
+  "homepage": "https://hollaby.com/ludeno/",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Hollaby",
+      "homepage": "https://hollaby.com/",
+      "email": "ludeno@hollaby.com"
+    }
+  ],
+  "support": {
+    "email": "ludeno@hollaby.com",
+    "docs": "https://hollaby.com/ludeno/",
+    "source": "https://github.com/hollaby-dev/ludeno-woocommerce-toy-safety"
+  },
+  "require": {
+    "php": ">=7.4",
+    "composer/installers": "^1.0 || ^2.0"
+  }
+}
