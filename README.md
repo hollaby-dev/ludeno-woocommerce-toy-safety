@@ -104,7 +104,7 @@ The block is plain HTML written by the server, with a few lines of style. No scr
 
 ## Ludeno Pro
 
-Ludeno Pro is for stores with many toys: it sets the warnings of a whole catalogue in one go and gives you the lists to prove it. It is sold on https://hollaby.com/ludeno/ with e-mail support.
+Ludeno Pro is for stores with many toys: it sets the warnings of a whole catalogue in one go and gives you the lists to prove it. It will be sold on https://hollaby.com/ludeno/ with e-mail support.
 
 * Warnings by group - ages and warnings set for a whole category, tag or SKU prefix at once, with the check of Article 11(1) on each product before anything is written
 * A column in the product list with the ages and the number of warnings of each toy
