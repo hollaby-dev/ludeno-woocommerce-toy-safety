@@ -4,6 +4,34 @@ The official EU toy safety warnings on the product page, before the add to cart 
 
 This is the free edition of [Ludeno](https://hollaby.com/ludeno/), the WooCommerce plugin by [Hollaby](https://hollaby.com/), exactly as it is packaged for each release.
 
+[Auf Deutsch](#auf-deutsch) · [En français](#en-français)
+
+## Auf Deutsch
+
+Die kostenlose Ausgabe von Ludeno zeigt die Warnhinweise Ihrer Spielzeuge vor dem Kauf, wie die Spielzeugrichtlinie es für den Onlinehandel verlangt, zum Beispiel den Hinweis für Kinder unter 36 Monaten. Sie kreuzen im Produkt die Warnhinweise an, die auf der Verpackung stehen; Ludeno setzt den amtlichen Wortlaut aus Anhang V ein, in den Sprachen des Lieferlands, vor dem Warenkorb-Button.
+
+Widersprüchliche Hinweise (Alter, Gebrauch) werden mit Begründung abgelehnt. Mit der neuen Spielzeugverordnung (EU) 2025/2509 wechselt der Wortlaut zum Stichtag von selbst. Ludeno übernimmt, was der Hersteller auf die Verpackung druckt, und stuft das Spielzeug nicht ein. Die Verwaltung ist auf Deutsch und Englisch.
+
+* [Spielzeug-Warnhinweise im Onlineshop](https://hollaby.com/ludeno/de/spielzeug-warnhinweise-onlineshop/)
+* [Nicht für Kinder unter 36 Monaten](https://hollaby.com/ludeno/de/nicht-fuer-kinder-unter-36-monaten/)
+* [Sprachen nach Land](https://hollaby.com/ludeno/de/sprachen-nach-land/)
+* [Hilfe](https://hollaby.com/ludeno/de/help/)
+
+Fragen: ludeno@hollaby.com, wir antworten auf Deutsch.
+
+## En français
+
+La version gratuite de Ludeno affiche les avertissements de vos jouets avant l'achat, comme la directive sur la sécurité des jouets le demande pour la vente en ligne, par exemple l'avertissement pour les enfants de moins de 36 mois. Vous cochez dans le produit les avertissements imprimés sur l'emballage ; Ludeno y met le texte officiel de l'annexe V, dans les langues du pays de livraison, avant le bouton d'ajout au panier.
+
+Les avertissements contradictoires (âge, usage) sont refusés avec leur raison. Avec le nouveau règlement (UE) 2025/2509, le texte change de lui-même à la date prévue. Ludeno reprend ce que le fabricant imprime sur l'emballage et ne classe pas le jouet. L'administration du plugin est en anglais et en allemand.
+
+* [Avertissements des jouets en boutique en ligne](https://hollaby.com/ludeno/fr/avertissements-jouets-boutique-en-ligne/)
+* [Ne convient pas aux enfants de moins de 36 mois](https://hollaby.com/ludeno/fr/ne-convient-pas-aux-enfants-de-moins-de-36-mois/)
+* [Langues par pays](https://hollaby.com/ludeno/fr/langues-par-pays/)
+* [Aide](https://hollaby.com/ludeno/fr/help/)
+
+Questions : ludeno@hollaby.com.
+
 ## What it does
 
 Selling toys to the EU? The Toy Safety Directive asks that the warnings which decide a purchase, such as "Not suitable for children under 36 months", are clearly visible before the customer buys online. Ludeno shows them in the official wording.
